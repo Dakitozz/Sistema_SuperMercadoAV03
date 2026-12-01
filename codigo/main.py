@@ -1,4 +1,6 @@
 from usuarios import cadastrar_usuario, fazer_login
+from conexao import conectar
+
 from produtos import (
     cadastrar_produto,
     listar_produtos,
@@ -6,22 +8,58 @@ from produtos import (
     atualizar_produto,
     excluir_produto
 )
+
 from categorias import (
     cadastrar_categoria,
     listar_categorias,
     excluir_categoria
 )
+
 from fornecedores import (
     cadastrar_fornecedor,
     listar_fornecedores,
     excluir_fornecedor
 )
+
 from clientes import (
     cadastrar_cliente,
     listar_clientes,
     pesquisar_cliente
 )
+
 from vendas import cadastrar_venda, listar_vendas
+
+
+def cadastrar_funcionario():
+    nome = input("Nome do funcionário: ").strip()
+    cargo = input("Cargo: ").strip()
+    telefone = input("Telefone: ").strip()
+
+    if not nome:
+        print("O nome do funcionário é obrigatório!")
+        return
+
+    conexao = conectar()
+
+    if conexao:
+        cursor = conexao.cursor()
+
+        try:
+            cursor.execute("""
+                INSERT INTO funcionario (nome, cargo, telefone)
+                VALUES (%s, %s, %s)
+            """, (nome, cargo or None, telefone or None))
+
+            conexao.commit()
+            print("Funcionário cadastrado com sucesso!")
+
+        except Exception as erro:
+            conexao.rollback()
+            print("Erro ao cadastrar funcionário:", erro)
+
+        finally:
+            cursor.close()
+            conexao.close()
 
 
 def menu_principal():
@@ -57,8 +95,9 @@ def menu_sistema(usuario_id):
         print("2 - Categorias")
         print("3 - Fornecedores")
         print("4 - Clientes")
-        print("5 - Vendas")
-        print("6 - Sair")
+        print("5 - Cadastrar funcionário")
+        print("6 - Vendas")
+        print("7 - Sair")
 
         opcao = input("Escolha uma opção: ")
 
@@ -75,10 +114,12 @@ def menu_sistema(usuario_id):
             menu_clientes(usuario_id)
 
         elif opcao == "5":
-            menu_vendas(usuario_id)
+            cadastrar_funcionario()
 
         elif opcao == "6":
-            print("Saindo da conta...")
+            menu_vendas(usuario_id)
+
+        elif opcao == "7":
             break
 
         else:
@@ -99,16 +140,22 @@ def menu_produtos(usuario_id):
 
         if opcao == "1":
             cadastrar_produto(usuario_id)
+
         elif opcao == "2":
             listar_produtos(usuario_id)
+
         elif opcao == "3":
             pesquisar_produto(usuario_id)
+
         elif opcao == "4":
             atualizar_produto(usuario_id)
+
         elif opcao == "5":
             excluir_produto(usuario_id)
+
         elif opcao == "6":
             break
+
         else:
             print("Opção inválida!")
 
@@ -125,12 +172,16 @@ def menu_categorias(usuario_id):
 
         if opcao == "1":
             cadastrar_categoria(usuario_id)
+
         elif opcao == "2":
             listar_categorias(usuario_id)
+
         elif opcao == "3":
             excluir_categoria(usuario_id)
+
         elif opcao == "4":
             break
+
         else:
             print("Opção inválida!")
 
@@ -147,12 +198,16 @@ def menu_fornecedores(usuario_id):
 
         if opcao == "1":
             cadastrar_fornecedor(usuario_id)
+
         elif opcao == "2":
             listar_fornecedores(usuario_id)
+
         elif opcao == "3":
             excluir_fornecedor(usuario_id)
+
         elif opcao == "4":
             break
+
         else:
             print("Opção inválida!")
 
@@ -169,12 +224,16 @@ def menu_clientes(usuario_id):
 
         if opcao == "1":
             cadastrar_cliente(usuario_id)
+
         elif opcao == "2":
             listar_clientes(usuario_id)
+
         elif opcao == "3":
             pesquisar_cliente(usuario_id)
+
         elif opcao == "4":
             break
+
         else:
             print("Opção inválida!")
 
@@ -190,10 +249,13 @@ def menu_vendas(usuario_id):
 
         if opcao == "1":
             cadastrar_venda(usuario_id)
+
         elif opcao == "2":
             listar_vendas(usuario_id)
+
         elif opcao == "3":
             break
+
         else:
             print("Opção inválida!")
 
