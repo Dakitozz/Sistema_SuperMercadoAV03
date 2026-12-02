@@ -13,8 +13,8 @@ def cadastrar_venda(usuario_id):
             cursor.execute("""
                 SELECT id_cliente
                 FROM cliente
-                WHERE id_cliente = %s AND id_usuario = %s
-            """, (id_cliente, usuario_id))
+                WHERE id_cliente = %s
+            """, (id_cliente,))
 
             if not cursor.fetchone():
                 print("Cliente não encontrado!")
@@ -48,9 +48,9 @@ def cadastrar_venda(usuario_id):
                 cursor.execute("""
                     SELECT preco, estoque_atual
                     FROM produto
-                    WHERE id_produto = %s AND id_usuario = %s
+                    WHERE id_produto = %s
                     FOR UPDATE
-                """, (id_produto, usuario_id))
+                """, (id_produto,))
 
                 produto = cursor.fetchone()
 
@@ -90,8 +90,8 @@ def cadastrar_venda(usuario_id):
                 cursor.execute("""
                     UPDATE produto
                     SET estoque_atual = estoque_atual - %s
-                    WHERE id_produto = %s AND id_usuario = %s
-                """, (quantidade, id_produto, usuario_id))
+                    WHERE id_produto = %s
+                """, (quantidade, id_produto))
 
             conexao.commit()
 
@@ -111,7 +111,7 @@ def cadastrar_venda(usuario_id):
             cursor.close()
             conexao.close()
 
-def listar_vendas(usuario_id):
+def listar_vendas():
     conexao = conectar()
 
     if conexao:
@@ -126,9 +126,8 @@ def listar_vendas(usuario_id):
                     ON venda.id_cliente = cliente.id_cliente
                 INNER JOIN funcionario
                     ON venda.id_funcionario = funcionario.id_funcionario
-                WHERE venda.id_usuario = %s
                 ORDER BY venda.id_venda DESC
-            """, (usuario_id,))
+            """)
 
             vendas = cursor.fetchall()
 
