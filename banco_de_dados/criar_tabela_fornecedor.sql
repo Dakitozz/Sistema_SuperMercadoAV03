@@ -3,7 +3,6 @@ CREATE TABLE fornecedor (
     nome VARCHAR(100),
     telefone VARCHAR(20),
     email VARCHAR(150),
-    cnpj VARCHAR(18) UNIQUE,
-    razao_social VARCHAR(150),
-    id_usuario INTEGER NOT NULL REFERENCES usuario(id_usuario)
+    cnpj VARCHAR(18) NOT NULL UNIQUE,
+    razao_social VARCHAR(150) NOT NULL
 );
