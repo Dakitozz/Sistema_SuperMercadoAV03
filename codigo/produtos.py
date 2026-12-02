@@ -1,12 +1,10 @@
 from conexao import conectar
 
-def escolher_categoria(cursor, usuario_id):
+def escolher_categoria(cursor):
     cursor.execute(
         """SELECT id_categoria, nome
         FROM categoria
-        WHERE id_usuario = %s
-        ORDER BY nome""",
-        (usuario_id,)
+        ORDER BY nome"""
     )
 
     categorias = cursor.fetchall()
@@ -37,13 +35,11 @@ def escolher_categoria(cursor, usuario_id):
         print("Categoria não encontrada! Escolha um ID da lista.")
 
 
-def escolher_fornecedor(cursor, usuario_id):
+def escolher_fornecedor(cursor):
     cursor.execute(
         """SELECT id_fornecedor, razao_social, cnpj
         FROM fornecedor
-        WHERE id_usuario = %s
-        ORDER BY razao_social""",
-        (usuario_id,)
+        ORDER BY razao_social"""
     )
 
     fornecedores = cursor.fetchall()
@@ -74,20 +70,20 @@ def escolher_fornecedor(cursor, usuario_id):
         print("Fornecedor não encontrado! Escolha um ID da lista.")
 
 
-def cadastrar_produto(usuario_id):
+def cadastrar_produto():
     conexao = conectar()
 
     if conexao:
         cursor = conexao.cursor()
 
         try:
-            id_categoria = escolher_categoria(cursor, usuario_id)
+            id_categoria = escolher_categoria(cursor)
 
             if id_categoria is None:
                 print("Cadastro de produto cancelado.")
                 return
 
-            id_fornecedor = escolher_fornecedor(cursor, usuario_id)
+            id_fornecedor = escolher_fornecedor(cursor)
 
             if id_fornecedor is None:
                 print("Cadastro de produto cancelado.")
@@ -115,10 +111,10 @@ def cadastrar_produto(usuario_id):
             cursor.execute(
                 """INSERT INTO produto
                 (nome, marca, preco, estoque_atual,
-                 id_categoria, id_fornecedor, id_usuario)
-                VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+                 id_categoria, id_fornecedor)
+                VALUES (%s, %s, %s, %s, %s, %s)""",
                 (nome, marca, preco, estoque,
-                 id_categoria, id_fornecedor, usuario_id)
+                 id_categoria, id_fornecedor)
             )
 
             conexao.commit()
@@ -133,7 +129,7 @@ def cadastrar_produto(usuario_id):
             conexao.close()
 
 
-def listar_produtos(usuario_id):
+def listar_produtos():
     conexao = conectar()
 
     if conexao:
@@ -150,9 +146,7 @@ def listar_produtos(usuario_id):
                     ON p.id_categoria = c.id_categoria
                 LEFT JOIN fornecedor f
                     ON p.id_fornecedor = f.id_fornecedor
-                WHERE p.id_usuario = %s
-                ORDER BY p.nome""",
-                (usuario_id,)
+                ORDER BY p.nome"""
             )
 
             produtos = cursor.fetchall()
@@ -179,7 +173,7 @@ def listar_produtos(usuario_id):
             conexao.close()
 
 
-def pesquisar_produto(usuario_id):
+def pesquisar_produto():
     nome = input("Nome para pesquisar: ")
 
     conexao = conectar()
@@ -191,9 +185,9 @@ def pesquisar_produto(usuario_id):
             cursor.execute(
                 """SELECT id_produto, nome, marca, preco, estoque_atual
                 FROM produto
-                WHERE id_usuario = %s AND nome ILIKE %s
+                WHERE nome ILIKE %s
                 ORDER BY nome""",
-                (usuario_id, f"%{nome}%")
+                (f"%{nome}%",)
             )
 
             produtos = cursor.fetchall()
@@ -212,8 +206,8 @@ def pesquisar_produto(usuario_id):
             conexao.close()
 
 
-def atualizar_produto(usuario_id):
-    listar_produtos(usuario_id)
+def atualizar_produto():
+    listar_produtos()
 
     try:
         id_produto = int(input("ID do produto: "))
@@ -238,8 +232,8 @@ def atualizar_produto(usuario_id):
             cursor.execute(
                 """UPDATE produto
                 SET nome = %s, preco = %s, estoque_atual = %s
-                WHERE id_produto = %s AND id_usuario = %s""",
-                (nome, preco, estoque, id_produto, usuario_id)
+                WHERE id_produto = %s""",
+                (nome, preco, estoque, id_produto)
             )
 
             conexao.commit()
@@ -258,7 +252,7 @@ def atualizar_produto(usuario_id):
             conexao.close()
 
 
-def excluir_produto(usuario_id):
+def excluir_produto():
     try:
         id_produto = int(input("ID do produto: "))
     except ValueError:
@@ -273,8 +267,8 @@ def excluir_produto(usuario_id):
         try:
             cursor.execute(
                 """DELETE FROM produto
-                WHERE id_produto = %s AND id_usuario = %s""",
-                (id_produto, usuario_id)
+                WHERE id_produto = %s""",
+                (id_produto,)
             )
 
             conexao.commit()
