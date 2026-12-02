@@ -1,6 +1,6 @@
 from conexao import conectar
 
-def cadastrar_categoria(usuario_id):
+def cadastrar_categoria():
     nome = input("Nome da categoria: ").strip()
 
     if not nome:
@@ -14,9 +14,9 @@ def cadastrar_categoria(usuario_id):
 
         try:
             cursor.execute("""
-                INSERT INTO categoria (nome, id_usuario)
-                VALUES (%s, %s)
-            """, (nome, usuario_id))
+                INSERT INTO categoria (nome)
+                VALUES (%s)
+            """, (nome,))
 
             conexao.commit()
             print("Categoria cadastrada!")
@@ -30,7 +30,7 @@ def cadastrar_categoria(usuario_id):
             conexao.close()
 
 
-def listar_categorias(usuario_id):
+def listar_categorias():
     conexao = conectar()
 
     if conexao:
@@ -40,9 +40,8 @@ def listar_categorias(usuario_id):
             cursor.execute("""
                 SELECT id_categoria, nome
                 FROM categoria
-                WHERE id_usuario = %s
                 ORDER BY nome
-            """, (usuario_id,))
+            """)
 
             categorias = cursor.fetchall()
 
@@ -60,7 +59,7 @@ def listar_categorias(usuario_id):
             conexao.close()
 
 
-def excluir_categoria(usuario_id):
+def excluir_categoria():
     try:
         id_categoria = int(input("ID da categoria: "))
     except ValueError:
@@ -75,8 +74,8 @@ def excluir_categoria(usuario_id):
         try:
             cursor.execute("""
                 DELETE FROM categoria
-                WHERE id_categoria = %s AND id_usuario = %s
-            """, (id_categoria, usuario_id))
+                WHERE id_categoria = %s
+            """, (id_categoria,))
 
             conexao.commit()
 
