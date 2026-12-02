@@ -102,16 +102,16 @@ def menu_sistema(usuario_id):
         opcao = input("Escolha uma opção: ")
 
         if opcao == "1":
-            menu_produtos(usuario_id)
+            menu_produtos()
 
         elif opcao == "2":
-            menu_categorias(usuario_id)
+            menu_categorias()
 
         elif opcao == "3":
-            menu_fornecedores(usuario_id)
+            menu_fornecedores()
 
         elif opcao == "4":
-            menu_clientes(usuario_id)
+            menu_clientes()
 
         elif opcao == "5":
             cadastrar_funcionario()
@@ -126,7 +126,7 @@ def menu_sistema(usuario_id):
             print("Opção inválida!")
 
 
-def menu_produtos(usuario_id):
+def menu_produtos():
     while True:
         print("\n===== PRODUTOS =====")
         print("1 - Cadastrar")
@@ -139,19 +139,19 @@ def menu_produtos(usuario_id):
         opcao = input("Opção: ")
 
         if opcao == "1":
-            cadastrar_produto(usuario_id)
+            cadastrar_produto()
 
         elif opcao == "2":
-            listar_produtos(usuario_id)
+            listar_produtos()
 
         elif opcao == "3":
-            pesquisar_produto(usuario_id)
+            pesquisar_produto()
 
         elif opcao == "4":
-            atualizar_produto(usuario_id)
+            atualizar_produto()
 
         elif opcao == "5":
-            excluir_produto(usuario_id)
+            excluir_produto()
 
         elif opcao == "6":
             break
@@ -160,7 +160,7 @@ def menu_produtos(usuario_id):
             print("Opção inválida!")
 
 
-def menu_categorias(usuario_id):
+def menu_categorias():
     while True:
         print("\n===== CATEGORIAS =====")
         print("1 - Cadastrar")
@@ -171,13 +171,13 @@ def menu_categorias(usuario_id):
         opcao = input("Opção: ")
 
         if opcao == "1":
-            cadastrar_categoria(usuario_id)
+            cadastrar_categoria()
 
         elif opcao == "2":
-            listar_categorias(usuario_id)
+            listar_categorias()
 
         elif opcao == "3":
-            excluir_categoria(usuario_id)
+            excluir_categoria()
 
         elif opcao == "4":
             break
@@ -186,7 +186,7 @@ def menu_categorias(usuario_id):
             print("Opção inválida!")
 
 
-def menu_fornecedores(usuario_id):
+def menu_fornecedores():
     while True:
         print("\n===== FORNECEDORES =====")
         print("1 - Cadastrar")
@@ -197,13 +197,13 @@ def menu_fornecedores(usuario_id):
         opcao = input("Opção: ")
 
         if opcao == "1":
-            cadastrar_fornecedor(usuario_id)
+            cadastrar_fornecedor()
 
         elif opcao == "2":
-            listar_fornecedores(usuario_id)
+            listar_fornecedores()
 
         elif opcao == "3":
-            excluir_fornecedor(usuario_id)
+            excluir_fornecedor()
 
         elif opcao == "4":
             break
@@ -212,7 +212,7 @@ def menu_fornecedores(usuario_id):
             print("Opção inválida!")
 
 
-def menu_clientes(usuario_id):
+def menu_clientes():
     while True:
         print("\n===== CLIENTES =====")
         print("1 - Cadastrar")
@@ -223,13 +223,13 @@ def menu_clientes(usuario_id):
         opcao = input("Opção: ")
 
         if opcao == "1":
-            cadastrar_cliente(usuario_id)
+            cadastrar_cliente()
 
         elif opcao == "2":
-            listar_clientes(usuario_id)
+            listar_clientes()
 
         elif opcao == "3":
-            pesquisar_cliente(usuario_id)
+            pesquisar_cliente()
 
         elif opcao == "4":
             break
@@ -251,7 +251,7 @@ def menu_vendas(usuario_id):
             cadastrar_venda(usuario_id)
 
         elif opcao == "2":
-            listar_vendas(usuario_id)
+            listar_vendas()
 
         elif opcao == "3":
             break
