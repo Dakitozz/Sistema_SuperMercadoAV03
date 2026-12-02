@@ -1,6 +1,6 @@
 from conexao import conectar
 
-def cadastrar_fornecedor(usuario_id):
+def cadastrar_fornecedor():
     cnpj = input("CNPJ: ").strip()
     razao_social = input("Razão social: ").strip()
     telefone = input("Telefone: ").strip()
@@ -17,9 +17,9 @@ def cadastrar_fornecedor(usuario_id):
         try:
             cursor.execute(
                 """INSERT INTO fornecedor
-                (cnpj, razao_social, telefone, id_usuario)
-                VALUES (%s, %s, %s, %s)""",
-                (cnpj, razao_social, telefone, usuario_id)
+                (cnpj, razao_social, telefone)
+                VALUES (%s, %s, %s)""",
+                (cnpj, razao_social, telefone)
             )
 
             conexao.commit()
@@ -34,7 +34,7 @@ def cadastrar_fornecedor(usuario_id):
             conexao.close()
 
 
-def listar_fornecedores(usuario_id):
+def listar_fornecedores():
     conexao = conectar()
 
     if conexao:
@@ -44,9 +44,7 @@ def listar_fornecedores(usuario_id):
             cursor.execute(
                 """SELECT id_fornecedor, cnpj, razao_social, telefone
                 FROM fornecedor
-                WHERE id_usuario = %s
-                ORDER BY razao_social""",
-                (usuario_id,)
+                ORDER BY razao_social"""
             )
 
             fornecedores = cursor.fetchall()
@@ -65,7 +63,7 @@ def listar_fornecedores(usuario_id):
             conexao.close()
 
 
-def excluir_fornecedor(usuario_id):
+def excluir_fornecedor():
     cnpj = input("CNPJ do fornecedor: ").strip()
 
     if not cnpj:
@@ -80,8 +78,8 @@ def excluir_fornecedor(usuario_id):
         try:
             cursor.execute(
                 """DELETE FROM fornecedor
-                WHERE cnpj = %s AND id_usuario = %s""",
-                (cnpj, usuario_id)
+                WHERE cnpj = %s""",
+                (cnpj,)
             )
 
             conexao.commit()
