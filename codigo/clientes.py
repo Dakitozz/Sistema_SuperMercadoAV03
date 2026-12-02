@@ -1,6 +1,6 @@
 from conexao import conectar
 
-def cadastrar_cliente(usuario_id):
+def cadastrar_cliente():
     nome = input("Nome do cliente: ").strip()
     cpf = input("CPF: ").strip()
     telefone = input("Telefone: ").strip()
@@ -17,9 +17,9 @@ def cadastrar_cliente(usuario_id):
         try:
             cursor.execute(
                 """INSERT INTO cliente
-                (nome, cpf, telefone, id_usuario)
-                VALUES (%s, %s, %s, %s)""",
-                (nome, cpf or None, telefone, usuario_id)
+                (nome, cpf, telefone)
+                VALUES (%s, %s, %s)""",
+                (nome, cpf or None, telefone)
             )
 
             conexao.commit()
@@ -34,7 +34,7 @@ def cadastrar_cliente(usuario_id):
             conexao.close()
 
 
-def listar_clientes(usuario_id):
+def listar_clientes():
     conexao = conectar()
 
     if conexao:
@@ -44,9 +44,7 @@ def listar_clientes(usuario_id):
             cursor.execute(
                 """SELECT id_cliente, nome, cpf, telefone
                 FROM cliente
-                WHERE id_usuario = %s
-                ORDER BY nome""",
-                (usuario_id,)
+                ORDER BY nome"""
             )
 
             clientes = cursor.fetchall()
@@ -65,7 +63,7 @@ def listar_clientes(usuario_id):
             conexao.close()
 
 
-def pesquisar_cliente(usuario_id):
+def pesquisar_cliente():
     nome = input("Nome do cliente: ").strip()
 
     conexao = conectar()
@@ -77,9 +75,9 @@ def pesquisar_cliente(usuario_id):
             cursor.execute(
                 """SELECT id_cliente, nome, cpf, telefone
                 FROM cliente
-                WHERE id_usuario = %s AND nome ILIKE %s
+                WHERE nome ILIKE %s
                 ORDER BY nome""",
-                (usuario_id, f"%{nome}%")
+                (f"%{nome}%",)
             )
 
             clientes = cursor.fetchall()
